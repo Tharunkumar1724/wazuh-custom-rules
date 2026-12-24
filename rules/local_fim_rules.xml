@@ -1,0 +1,28 @@
+<group name="syscheck,">
+  <rule id="100300" level="7">
+    <if_sid>550</if_sid>
+    <field name="file" type="pcre2">^/(var/www|tmp|var/tmp|dev/shm)/</field>
+    <description>File modified in a YARA-monitored path</description>
+  </rule>
+
+  <rule id="100301" level="7">
+    <if_sid>554</if_sid>
+    <field name="file" type="pcre2">^/(var/www|tmp|var/tmp|dev/shm)/</field>
+    <description>File added to a YARA-monitored path</description>
+  </rule>
+</group>
+
+<group name="syscheck,yara_win,">
+  <rule id="100310" level="7">
+    <if_sid>550</if_sid>
+    <field name="file" type="pcre2">(?i)^c:\\(windows\\temp|users\\[^\\]+\\(downloads|appdata\\local\\temp))\\</field>
+    <description>File modified in a YARA-monitored Windows path</description>
+  </rule>
+
+  <rule id="100311" level="7">
+    <if_sid>554</if_sid>
+    <field name="file" type="pcre2">(?i)^c:\\(windows\\temp|users\\[^\\]+\\(downloads|appdata\\local\\temp))\\</field>
+    <description>File added to a YARA-monitored Windows path</description>
+  </rule>
+</group>
+

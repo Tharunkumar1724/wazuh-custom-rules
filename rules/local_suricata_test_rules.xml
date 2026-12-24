@@ -1,0 +1,8 @@
+<group name="dns,packetbeat,">
+  <rule id="100600" level="12">
+    <decoded_as>fake-suricata-test</decoded_as>
+    <description>TEST: Fake Suricata high-severity alert from srcip $(srcip)</description>
+    <group>attack,</group>
+  </rule>
+</group>
+

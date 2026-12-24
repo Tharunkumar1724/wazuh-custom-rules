@@ -1,0 +1,20 @@
+<group name="azure,securityevent,">
+  <rule id="100800" level="3">
+    <decoded_as>json</decoded_as>
+    <field name="log_analytics_tag">azure-securityevent</field>
+    <description>Azure SecurityEvent: ID $(EventID) on $(Computer)</description>
+  </rule>
+
+  <rule id="100801" level="7">
+    <if_sid>100800</if_sid>
+    <field name="EventID">^4625$</field>
+    <description>Azure: failed logon on $(Computer)</description>
+  </rule>
+
+  <rule id="100802" level="10">
+    <if_sid>100800</if_sid>
+    <field name="EventID">^4720$|^1102$</field>
+    <description>Azure: user created or audit log cleared on $(Computer)</description>
+  </rule>
+</group>
+
