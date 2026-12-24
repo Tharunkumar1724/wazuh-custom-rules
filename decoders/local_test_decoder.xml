@@ -1,0 +1,9 @@
+<decoder name="fake-suricata-test">
+  <program_name>test-alert</program_name>
+</decoder>
+
+<decoder name="fake-suricata-test-child">
+  <parent>fake-suricata-test</parent>
+  <regex>FAKE_SURICATA_ALERT srcip=(\d+\.\d+\.\d+\.\d+)</regex>
+  <order>srcip</order>
+</decoder>

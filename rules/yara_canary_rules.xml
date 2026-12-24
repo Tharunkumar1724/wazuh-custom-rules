@@ -1,0 +1,8 @@
+<group name="yara,">
+  <rule id="108003" level="3">
+    <if_sid>108001</if_sid>
+    <match>yara_canary_</match>
+    <description>YARA canary test alert (pipeline healthy): $(yara_scanned_file)</description>
+    <group>yara_canary,</group>
+  </rule>
+</group>

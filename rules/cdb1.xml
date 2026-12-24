@@ -1,0 +1,20 @@
+<!-- Modify it at your will. -->
+<group name="training,cdb,ssh,">
+
+  <rule id="100900" level="12">
+
+    <!-- Only run after built-in SSH authentication failure -->
+    <if_sid>5760</if_sid>
+
+    <!-- Check the attacker IP against the CDB list -->
+    <list field="srcip" lookup="match_key">etc/lists/training-ip-list</list>
+
+    <description>
+      SSH authentication failed from watchlisted IP: $(srcip)
+    </description>
+
+    <group>authentication_failed,cdb,ssh,</group>
+
+  </rule>
+
+</group>

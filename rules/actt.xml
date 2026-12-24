@@ -1,0 +1,10 @@
+<group name="custom_active_response">
+
+  <rule id="100001" level="12">
+    <if_group>sysmon</if_group>
+    <field name="win.system.eventID">1</field>
+    <match>powershell.exe</match>
+    <description>PowerShell detected by Sysmon - Active Response Test</description>
+  </rule>
+
+</group>

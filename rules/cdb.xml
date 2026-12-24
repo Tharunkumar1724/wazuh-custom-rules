@@ -1,0 +1,9 @@
+<!-- Modify it at your will. -->
+<group name="training,cdb,">
+  <rule id="100701" level="10">
+    <decoded_as>json</decoded_as>
+    <list field="srcip" lookup="match_key">etc/lists/training-ip-list</list>
+    <description>CDB Demo: Source IP found in training-ip-list - $(srcip)</description>
+    <group>training,cdb,</group>
+  </rule>
+</group>

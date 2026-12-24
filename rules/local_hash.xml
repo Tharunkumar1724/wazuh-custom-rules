@@ -1,0 +1,21 @@
+<group name="local,syscheck,">
+  <rule id="100050" level="12">
+  <if_sid>550,554</if_sid>
+  <list field="sha256" lookup="match_key">etc/lists/malicious-ioc/malware-hashes</list>
+  <description>Malware detected: file matches known-malicious SHA256 hash</description>
+  <group>malware,pci_dss_11.4,</group>
+</rule>
+<rule id="100051" level="10">
+    <if_sid>550</if_sid>
+    <field name="file" type="pcre2">(?i)c:\\confidential\\</field>
+    <description>Confidential file modified - requires SOAR analysis</description>
+    <group>fim,confidential,soar,</group>
+</rule>
+<rule id="100060" level="13">
+    <if_sid>100001</if_sid>
+    <field name="win.system.eventID" type="pcre2">^1$</field>
+    <field name="win.eventdata.parentImage" type="pcre2">(?i)\\(?:powershell|pwsh)\.exe$</field>
+    <description>Suspicious process launched by PowerShell - SOAR investigation</description>
+    <group>sysmon,process_creation,suspicious_process,soar,</group>
+</rule>
+</group>

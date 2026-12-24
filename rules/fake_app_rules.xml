@@ -1,0 +1,97 @@
+<group name="fake_app,tenantA,">
+  <rule id="100216" level="3">
+    <decoded_as>json</decoded_as>
+    <field name="source_app">fake_app_generator</field>
+    <description>fake_app: Event received</description>
+    <group>fake_app_base</group>
+  </rule>
+  <rule id="100203" level="6">
+    <if_sid>100216</if_sid>
+    <match>LOGIN_FAILED</match>
+    <description>fake_app: Login FAILED user=$(auth_user) src=$(src_ip)</description>
+    <group>authentication_failed</group>
+  </rule>
+  <rule id="100204" level="3">
+    <if_sid>100216</if_sid>
+    <match>LOGIN_SUCCESS</match>
+    <description>fake_app: Login SUCCESS</description>
+    <group>authentication_success</group>
+  </rule>
+  <rule id="100205" level="12">
+    <if_sid>100216</if_sid>
+    <regex>"attack_type":"brute_force_attempt"</regex>
+    <description>fake_app [tenantA]: BRUTE FORCE ATTACK - credential stuffing detected</description>
+    <group>brute_force,attack</group>
+    <mitre><id>T1110</id></mitre>
+  </rule>
+  <rule id="100206" level="12">
+    <if_sid>100216</if_sid>
+    <match>sql_injection</match>
+    <description>fake_app: SQL Injection detected src=$(src_ip)</description>
+    <group>sql_injection,attack,web_attack</group>
+    <mitre><id>T1190</id></mitre>
+  </rule>
+  <rule id="100207" level="10">
+    <if_sid>100216</if_sid>
+    <match>"attack_type":"xss"</match>
+    <description>fake_app: XSS attempt detected src=$(src_ip)</description>
+    <group>xss,attack,web_attack</group>
+    <mitre><id>T1059.007</id></mitre>
+  </rule>
+  <rule id="100208" level="10">
+    <if_sid>100216</if_sid>
+    <match>path_traversal</match>
+    <description>fake_app: Path Traversal detected src=$(src_ip)</description>
+    <group>path_traversal,attack,web_attack</group>
+    <mitre><id>T1083</id></mitre>
+  </rule>
+  <rule id="100209" level="12">
+    <if_sid>100216</if_sid>
+    <match>command_injection</match>
+    <description>fake_app: Command Injection detected src=$(src_ip)</description>
+    <group>command_injection,attack,web_attack</group>
+    <mitre><id>T1059</id></mitre>
+  </rule>
+  <rule id="100210" level="8">
+    <if_sid>100216</if_sid>
+    <match>scanner_detected</match>
+    <description>fake_app: Scanner tool detected src=$(src_ip)</description>
+    <group>recon,scanner,attack</group>
+    <mitre><id>T1595</id></mitre>
+  </rule>
+  <rule id="100211" level="12">
+    <if_sid>100216</if_sid>
+    <match>privilege_escalation</match>
+    <description>fake_app: Privilege Escalation detected</description>
+    <group>privilege_escalation,attack</group>
+    <mitre><id>T1548</id></mitre>
+  </rule>
+  <rule id="100212" level="10">
+    <if_sid>100216</if_sid>
+    <match>sensitive_file_access</match>
+    <description>fake_app: Sensitive file access detected</description>
+    <group>file_access,attack</group>
+    <mitre><id>T1083</id></mitre>
+  </rule>
+  <rule id="100213" level="10">
+    <if_sid>100216</if_sid>
+    <match>port_scan</match>
+    <description>fake_app: Port scan detected</description>
+    <group>port_scan,recon,attack</group>
+    <mitre><id>T1046</id></mitre>
+  </rule>
+  <rule id="100214" level="12">
+    <if_sid>100216</if_sid>
+    <match>data_exfiltration</match>
+    <description>fake_app: Data Exfiltration detected</description>
+    <group>data_exfil,attack</group>
+    <mitre><id>T1041</id></mitre>
+  </rule>
+  <rule id="100215" level="10">
+    <if_sid>100216</if_sid>
+    <match>brute_force_attempt</match>
+    <description>fake_app: Brute force attempt detected</description>
+    <group>brute_force,attack</group>
+    <mitre><id>T1110</id></mitre>
+  </rule>
+</group>

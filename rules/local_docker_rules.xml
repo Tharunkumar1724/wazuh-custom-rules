@@ -1,0 +1,25 @@
+<group name="local,docker,">
+
+  <rule id="100200" level="3">
+    <decoded_as>json</decoded_as>
+    <field name="location">^/var/lib/docker/containers/</field>
+    <description>Docker container log entry</description>
+    <group>docker,docker_container_log,</group>
+  </rule>
+
+  <rule id="100201" level="3">
+    <if_sid>100200</if_sid>
+    <field name="stream">stderr</field>
+    <description>Docker container error/stderr log entry</description>
+    <group>docker,docker_container_error,</group>
+  </rule>
+
+  <rule id="100202" level="5">
+    <if_sid>100200</if_sid>
+    <field name="log">HTTP/1.1" [45]\d\d</field>
+    <description>Docker container HTTP error response (4xx/5xx)</description>
+    <group>docker,docker_http_error,</group>
+  </rule>
+
+</group>
+

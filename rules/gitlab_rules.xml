@@ -1,0 +1,37 @@
+<group name="gitlab,webhook,repository_activity,non_agent_tenant,">
+  <rule id="100400" level="3">
+    <match>GitLab event=</match>
+    <description>GitLab webhook event detected</description>
+    <group>gitlab_event,non_agent_tenant,</group>
+  </rule>
+  <rule id="100401" level="5">
+    <if_sid>100400</if_sid>
+    <match>event=push</match>
+    <description>GitLab push event detected</description>
+    <group>gitlab_push,code_activity,non_agent_tenant,</group>
+  </rule>
+  <rule id="100402" level="7">
+    <if_sid>100401</if_sid>
+    <match>refs/heads/main</match>
+    <description>Push to protected main branch detected</description>
+    <group>gitlab_push,main_branch,critical_branch,non_agent_tenant,</group>
+  </rule>
+  <rule id="100403" level="10">
+    <if_sid>100402</if_sid>
+    <match>user=Administrator</match>
+    <description>Administrator pushed changes to main branch</description>
+    <group>gitlab_push,admin_activity,pci_dss_10.2.7,non_agent_tenant,</group>
+  </rule>
+  <rule id="100404" level="8">
+    <if_sid>100400</if_sid>
+    <regex>commits=[2-9]</regex>
+    <description>Multiple commits pushed in single webhook event</description>
+    <group>gitlab_push,bulk_commit_activity,non_agent_tenant,</group>
+  </rule>
+  <rule id="100405" level="9">
+    <if_sid>100400</if_sid>
+    <match>tenant=NON-AGENT</match>
+    <description>GitLab activity from non-agentic tenant</description>
+    <group>gitlab_push,tenant_activity,isolation,</group>
+  </rule>
+</group>
